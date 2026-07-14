@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Companies · JobPilot{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Add target company</h2>
+  <form method="post" action="/companies" class="form-grid">
+    <input name="name" placeholder="Company name" required>
+    <input name="category" placeholder="Industry/category">
+    <input name="employee_range" placeholder="Employee range, e.g. 200–1000">
+    <select name="remote_friendly"><option>Unknown</option><option>Yes</option><option>No</option><option>Hybrid</option></select>
+    <input name="careers_url" placeholder="Careers URL">
+    <select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <button type="submit">Save company</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Target companies</h2>
+  <table>
+    <thead><tr><th>Company</th><th>Category</th><th>Size</th><th>Remote</th><th>Priority</th><th>Careers</th><th></th></tr></thead>
+    <tbody>
+    {% for item in companies %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.category or "—" }}</td>
+      <td>{{ item.employee_range or "—" }}</td>
+      <td>{{ item.remote_friendly }}</td>
+      <td><span class="badge">{{ item.priority }}</span></td>
+      <td>{% if item.careers_url %}<a href="{{ item.careers_url }}" target="_blank">Open</a>{% else %}—{% endif %}</td>
+      <td>
+        <form method="post" action="/companies/{{ item.id }}/delete" class="inline" onsubmit="return confirm('Delete this company?')">
+          <button class="danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No companies added.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

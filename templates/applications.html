@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Applications · JobPilot{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Add application</h2>
+  <form method="post" action="/applications" class="form-grid">
+    <input name="company" placeholder="Company" required>
+    <input name="role" placeholder="Role" required>
+    <input name="category" placeholder="Category">
+    <select name="resume_used">
+      <option value="">Resume used</option>
+      <option>Technical Account Manager</option>
+      <option>Solutions Engineer</option>
+      <option>Infrastructure / Network</option>
+      <option>IT Manager</option>
+    </select>
+    <input name="salary_target" placeholder="Salary target">
+    <input name="date_applied" type="date">
+    <input name="source" placeholder="Source">
+    <input name="recruiter" placeholder="Recruiter">
+    <select name="status">
+      <option>Interested</option><option>Applied</option><option>Recruiter Contacted</option>
+      <option>Phone Screen</option><option>Interview</option><option>Final Interview</option>
+      <option>Offer</option><option>Rejected</option><option>Withdrawn</option>
+    </select>
+    <input name="follow_up_date" type="date">
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <button type="submit">Save application</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Application pipeline</h2>
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th>Resume</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for item in applications %}
+    <tr>
+      <td>{{ item.company }}</td>
+      <td>{{ item.role }}</td>
+      <td>{{ item.resume_used or "—" }}</td>
+      <td>
+        <form method="post" action="/applications/{{ item.id }}/status" class="inline">
+          <select name="status" onchange="this.form.submit()">
+            {% for s in ['Interested','Applied','Recruiter Contacted','Phone Screen','Interview','Final Interview','Offer','Rejected','Withdrawn'] %}
+            <option {% if item.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </td>
+      <td>{{ item.follow_up_date or "—" }}</td>
+      <td>
+        <form method="post" action="/applications/{{ item.id }}/delete" class="inline" onsubmit="return confirm('Delete this application?')">
+          <button class="danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No applications recorded.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

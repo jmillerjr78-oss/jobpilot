@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · JobPilot{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card"><span>Applications</span><strong>{{ totals.applications }}</strong></div>
+  <div class="card"><span>Interviews</span><strong>{{ totals.interviews }}</strong></div>
+  <div class="card"><span>Offers</span><strong>{{ totals.offers }}</strong></div>
+  <div class="card"><span>Follow-ups Due</span><strong>{{ totals.followups }}</strong></div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Recent applications</h2>
+    <a class="button" href="/applications">Add application</a>
+  </div>
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for item in recent %}
+      <tr>
+        <td>{{ item.company }}</td>
+        <td>{{ item.role }}</td>
+        <td><span class="badge">{{ item.status }}</span></td>
+        <td>{{ item.date_applied or "—" }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">No applications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
